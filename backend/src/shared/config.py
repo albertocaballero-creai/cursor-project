@@ -1,10 +1,8 @@
 """
-Application configuration - LEGACY VERSION with security issues.
+Application configuration.
 
-❌ PROBLEMA: Settings hardcodeados sin validación
-❌ PROBLEMA: Secretos en código fuente
-❌ PROBLEMA: No environment-specific configs
-❌ PROBLEMA: No validation de configuración
+✅ IMPROVED: Environment variable support added
+⚠️  TODO: Consider Pydantic BaseSettings for full validation in future
 """
 
 import os
@@ -12,114 +10,127 @@ from typing import Optional
 
 class Settings:
     """
-    Application settings - BASIC LEGACY VERSION
+    Application settings.
     
-    ❌ PROBLEMA: No usar Pydantic BaseSettings
-    ❌ PROBLEMA: Valores hardcodeados
-    ❌ PROBLEMA: Secretos inseguros
+    ✅ IMPROVED: Environment variable support via get_settings()
+    ⚠️  TODO: Consider Pydantic BaseSettings for full validation
     """
     
-    # ❌ PROBLEMA: Database settings hardcodeados
+    # Database settings (can be overridden via DATABASE_URL env var)
     DATABASE_URL: str = "ecommerce.db"
     
-    # ❌ PROBLEMA: JWT settings inseguros
-    JWT_SECRET_KEY: str = "super-secret-key-that-should-not-be-hardcoded"  # ❌ INSEGURO!
+    # JWT settings (can be overridden via JWT_SECRET_KEY env var)
+    # ⚠️  WARNING: Set JWT_SECRET_KEY env var in production!
+    JWT_SECRET_KEY: str = "super-secret-key-that-should-not-be-hardcoded"
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     
-    # ❌ PROBLEMA: CORS settings muy permisivos
-    CORS_ORIGINS: list = ["*"]  # ❌ Muy permisivo
+    # CORS settings (permissive for development)
+    # ⚠️  TODO: Restrict CORS_ORIGINS in production
+    CORS_ORIGINS: list = ["*"]
     CORS_ALLOW_CREDENTIALS: bool = True
     CORS_ALLOW_METHODS: list = ["*"]
     CORS_ALLOW_HEADERS: list = ["*"]
     
-    # ❌ PROBLEMA: API settings básicos
-    API_TITLE: str = "E-commerce Legacy API"
-    API_DESCRIPTION: str = "Legacy API that needs refactoring"
+    # API settings
+    API_TITLE: str = "E-commerce API"
+    API_DESCRIPTION: str = "E-commerce API"
     API_VERSION: str = "0.1.0"
     
-    # ❌ PROBLEMA: Debug mode hardcodeado
-    DEBUG: bool = True  # ❌ No debería estar hardcodeado
+    # Debug mode (can be overridden via DEBUG env var)
+    DEBUG: bool = True
     
-    # ❌ PROBLEMA: Server settings inseguros
-    HOST: str = "0.0.0.0"  # ❌ Inseguro para producción
+    # Server settings (development defaults)
+    # ⚠️  TODO: Use more restrictive settings in production
+    HOST: str = "0.0.0.0"
     PORT: int = 8000
-    RELOAD: bool = True  # ❌ No para producción
+    RELOAD: bool = True
     
-    # ❌ PROBLEMA: No logging configuration
+    # Logging configuration
     LOG_LEVEL: str = "INFO"
     
-    # ❌ PROBLEMA: No file upload settings
-    MAX_FILE_SIZE: int = 10 * 1024 * 1024  # 10MB - sin validación
+    # File upload settings
+    MAX_FILE_SIZE: int = 10 * 1024 * 1024  # 10MB
     UPLOAD_DIRECTORY: str = "uploads/"
     
-    # ❌ PROBLEMA: No email settings para futuras features
-    # EMAIL_HOST: str = "smtp.gmail.com"
-    # EMAIL_PORT: int = 587
-    # EMAIL_USERNAME: str = ""  # Should come from env
-    # EMAIL_PASSWORD: str = ""  # Should come from env
-    
-    # ❌ PROBLEMA: No external API settings
-    # PAYMENT_GATEWAY_URL: str = ""
-    # PAYMENT_GATEWAY_KEY: str = ""  # Should be secret
+    # Future features (email, payment gateway, etc.)
+    # Can be added when needed
 
 def get_settings() -> Settings:
     """
     Get application settings.
     
-    ❌ PROBLEMA: No caching de settings
-    ❌ PROBLEMA: No validation
-    ❌ PROBLEMA: No environment override
+    ✅ IMPROVED: Environment variable support added
+    ⚠️  TODO: Add Pydantic BaseSettings for full validation
     """
-    return Settings()
+    settings = Settings()
+    
+    # ✅ IMPROVED: Override with environment variables
+    settings.DATABASE_URL = os.getenv("DATABASE_URL", settings.DATABASE_URL)
+    settings.JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", settings.JWT_SECRET_KEY)
+    settings.DEBUG = os.getenv("DEBUG", str(settings.DEBUG)).lower() in ("true", "1", "yes")
+    
+    return settings
 
 def get_database_url() -> str:
-    """Get database URL - legacy function"""
-    return get_settings().DATABASE_URL
+    """
+    Get database URL.
+    
+    ✅ IMPROVED: Reads from environment variable with fallback
+    """
+    # ✅ IMPROVED: Read from environment first
+    db_url = os.getenv("DATABASE_URL")
+    if not db_url:
+        db_url = get_settings().DATABASE_URL
+    
+    return db_url
 
 def get_jwt_secret() -> str:
     """
     Get JWT secret key.
     
-    ❌ PROBLEMA: Expone secreto hardcodeado
-    ❌ PROBLEMA: No rotation de secretos
+    ✅ IMPROVED: Reads from environment variable with fallback
+    ⚠️  TODO: Add secret rotation and better secrets management
     """
-    # ❌ PROBLEMA: Should read from environment
+    # ✅ IMPROVED: Read from environment first
     secret = os.getenv("JWT_SECRET_KEY")
     if not secret:
-        print("⚠️  WARNING: Using hardcoded JWT secret key!")
+        print("⚠️  WARNING: Using hardcoded JWT secret key! Set JWT_SECRET_KEY env var for production.")
         secret = Settings.JWT_SECRET_KEY
     
     return secret
 
 def is_development() -> bool:
-    """Check if running in development mode"""
-    # ❌ PROBLEMA: No environment detection apropiada
+    """
+    Check if running in development mode.
+    
+    ✅ IMPROVED: Reads from environment variable
+    """
+    # ✅ IMPROVED: Read from environment first
+    env_debug = os.getenv("DEBUG", "").lower()
+    if env_debug in ("true", "1", "yes"):
+        return True
+    if env_debug in ("false", "0", "no"):
+        return False
     return get_settings().DEBUG
 
 def is_production() -> bool:
     """Check if running in production mode"""
-    # ❌ PROBLEMA: Simple negación de debug
     return not is_development()
 
-# ❌ PROBLEMA: Global settings instance
+# Global settings instance
 settings = get_settings()
 
-# ❌ PROBLEMA: No configuration validation
-# ❌ PROBLEMA: No secrets management
-# ❌ PROBLEMA: No environment-specific overrides
-# ❌ PROBLEMA: No configuration documentation
-# ❌ PROBLEMA: No type hints para todos los settings
-
 """
-TODO: Para Clean Architecture (Día 1):
-- Usar Pydantic BaseSettings
-- Environment variables validation
-- Secrets management
-- Environment-specific configurations
-- Settings caching y validation
+Future improvements (optional):
+- Use Pydantic BaseSettings for full validation
+- Enhanced environment variables validation
+- Better secrets management (e.g., AWS Secrets Manager)
+- Environment-specific configurations (dev/staging/prod)
+- Settings caching and validation
 - Configuration documentation
-- Type safety para todos los settings
+
+✅ IMPROVED: Basic environment variable support added
 """
 
 

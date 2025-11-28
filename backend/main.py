@@ -1,30 +1,29 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import uvicorn
-from src.products.api import router as products_router
+from src.products.infrastructure.api import router as products_router
+from src.users.infrastructure.api import router as auth_router
 from src.shared.database import init_db
 
-# ❌ PROBLEMA: Configuración muy básica sin validación
+# FastAPI application configuration
 app = FastAPI(
-    title="E-commerce Legacy API",
-    description="Legacy e-commerce API that needs refactoring",
-    version="0.1.0",
-    # ❌ PROBLEMA: No configuración de seguridad
+    title="E-commerce API",
+    description="E-commerce API with Clean Architecture",
+    version="1.0.0",
 )
 
-# ❌ PROBLEMA: CORS muy permisivo - security issue
+# CORS configuration (TODO: Make more restrictive in production)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # ❌ Muy permisivo
+    allow_origins=["*"],  # TODO: Configure specific origins in production
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# ❌ PROBLEMA: No middleware de logging, no rate limiting, no security headers
-
-# Include routers
+# Include routers - using new Clean Architecture routes
 app.include_router(products_router)
+app.include_router(auth_router)
 
 @app.get("/", tags=["General"])
 async def root():

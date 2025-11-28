@@ -39,9 +39,9 @@ def init_db():
     """
     Initialize all database tables.
     
-    ❌ PROBLEMA: Solo inicializa products, no es escalable
-    ❌ PROBLEMA: No migration system
-    ❌ PROBLEMA: No version control de schema
+    Initializes:
+    - Products table
+    - Users table
     """
     try:
         print("🔧 Initializing shared database...")
@@ -50,11 +50,16 @@ def init_db():
         from src.products.database import init_database as init_products_db
         init_products_db()
         
-        # ❌ PROBLEMA: No inicialización de otras tablas futuras:
-        # - users table
-        # - orders table  
-        # - order_items table
-        # - categories table
+        # Initialize users table
+        from src.users.infrastructure.database.init_users_db import init_users_table
+        init_users_table()
+        
+        # ✅ IMPLEMENTED: Run migrations
+        try:
+            from src.products.infrastructure.database.migrations.add_rating_column import add_rating_column
+            add_rating_column()
+        except Exception as e:
+            print(f"⚠️  Warning: Migration failed (may already be applied): {e}")
         
         print("✅ Database initialization completed")
         

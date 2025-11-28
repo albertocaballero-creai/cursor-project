@@ -1,0 +1,50 @@
+═══════════════════════════════════════════════════════════════════════════════
+                    CÓMO EJECUTAR TESTS - SOLUCIÓN SIMPLE
+═══════════════════════════════════════════════════════════════════════════════
+
+PROBLEMA ACTUAL:
+Estás ejecutando: pytest tests/integration -v
+Esto usa Python del sistema (sin dependencias instaladas)
+
+SOLUCIÓN RÁPIDA - OPCIÓN 1 (MÁS FÁCIL):
+────────────────────────────────────────
+Ejecuta este archivo:
+    test.bat
+
+O desde PowerShell:
+    .\test.bat
+
+
+SOLUCIÓN RÁPIDA - OPCIÓN 2 (MANUAL):
+─────────────────────────────────────
+1. Activar el entorno virtual:
+   .\venv\Scripts\activate
+
+2. Si no existe el venv, crearlo primero:
+   python -m venv venv
+   .\venv\Scripts\activate
+   pip install -r requirements.txt
+
+3. Ejecutar tests usando el Python del venv:
+   .\venv\Scripts\python.exe -m pytest tests/integration -v
+
+
+SOLUCIÓN RÁPIDA - OPCIÓN 3 (POWERSHELL):
+─────────────────────────────────────────
+.\test.ps1 integration
+
+
+═══════════════════════════════════════════════════════════════════════════════
+DIFERENCIA CLAVE:
+═══════════════════════════════════════════════════════════════════════════════
+
+❌ INCORRECTO (lo que haces ahora):
+   pytest tests/integration -v
+   → Usa: C:\Users\...\Python313\python.exe (sin dependencias)
+
+✅ CORRECTO:
+   .\venv\Scripts\python.exe -m pytest tests/integration -v
+   → Usa: backend\venv\Scripts\python.exe (con dependencias)
+
+═══════════════════════════════════════════════════════════════════════════════
+
