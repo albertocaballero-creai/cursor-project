@@ -1,0 +1,13 @@
+/**
+ * Register Page
+ */
+
+import React from 'react'
+import { RegisterForm } from '../components/RegisterForm'
+
+export const RegisterPage: React.FC = () => {
+  return <RegisterForm />
+}
+
+export default RegisterPage
+

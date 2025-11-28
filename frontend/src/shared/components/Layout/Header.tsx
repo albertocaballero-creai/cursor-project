@@ -1,13 +1,17 @@
 import React from 'react'
-import { Layout, Menu, Badge, Button, Space, Typography } from 'antd'
+import { Layout, Menu, Badge, Button, Space, Typography, Dropdown } from 'antd'
 import { 
   ShoppingCartOutlined, 
   UserOutlined, 
   ShopOutlined,
   HeartOutlined,
-  SearchOutlined
+  SearchOutlined,
+  LogoutOutlined
 } from '@ant-design/icons'
 import { useNavigate, useLocation } from 'react-router-dom'
+import { useAuth } from '@features/Auth'
+import { useCart } from '@features/Cart/store/CartContext'
+import { useWishlist } from '@features/Wishlist/store/WishlistContext'
 
 const { Header } = Layout
 const { Title } = Typography
@@ -19,12 +23,12 @@ const AppHeader: React.FC = () => {
   const navigate = useNavigate()
   const location = useLocation()
 
-  // ❌ PROBLEMA: Mock data hardcodeada - should come from context/state
-  // ❌ PROBLEMA: No type safety para el estado
-  // ❌ PROBLEMA: No loading states para contadores dinámicos
-  const cartItemsCount = 0 // Will come from cart context in Day 3
-  const isAuthenticated = false // Will come from auth context in Day 4
-  const wishlistCount = 0 // Will be implemented later
+  // Get auth state from context
+  const { isAuthenticated, user, logout } = useAuth()
+  // Get cart state from context
+  const { itemCount: cartItemsCount } = useCart()
+  // Get wishlist state from context
+  const { itemCount: wishlistCount } = useWishlist()
 
   // ❌ PROBLEMA: Menu items hardcodeados - should be configurable
   // ❌ PROBLEMA: No role-based menu filtering
@@ -36,40 +40,68 @@ const AppHeader: React.FC = () => {
       label: 'Products',
       onClick: () => navigate('/')
     }
-    // ❌ PROBLEMA: More menu items will be added but no structure for it
-    // TODO Day 3: Orders, Cart
-    // TODO Day 4: Profile, Login  
-    // TODO Day 5: Admin (if admin user)
+    // ✅ COMPLETED: Cart implemented
+    // ✅ IMPLEMENTED: Admin panel (basic structure)
   ]
 
   // ❌ PROBLEMA: Event handlers inline - should use useCallback for optimization
   // ❌ PROBLEMA: No error handling en navegación
   // ❌ PROBLEMA: No analytics tracking en clicks
   const handleCartClick = () => {
-    console.log('Cart clicked - will navigate to cart in Day 3')
-    // ❌ PROBLEMA: Console.log en vez de proper logging
-    // ❌ PROBLEMA: No feedback visual al usuario
-    // navigate('/cart') // Will be implemented in Day 3
+    navigate('/cart')
   }
 
   const handleWishlistClick = () => {
-    console.log('Wishlist clicked - will be implemented later')
-    // ❌ PROBLEMA: No implementación de wishlist
-    // ❌ PROBLEMA: No persistencia local de wishlist
-    // navigate('/wishlist')
+    navigate('/wishlist')
   }
 
   const handleLoginClick = () => {
-    console.log('Login clicked - will navigate to login in Day 4')
-    // ❌ PROBLEMA: No redirect apropiado después del login
-    // navigate('/login') // Will be implemented in Day 4
+    navigate('/login')
   }
 
   const handleProfileClick = () => {
-    console.log('Profile clicked - will navigate to profile in Day 4')
-    // ❌ PROBLEMA: No dropdown con opciones de perfil
-    // navigate('/profile') // Will be implemented in Day 4
+    navigate('/profile')
   }
+
+  const handleLogout = () => {
+    logout()
+    navigate('/')
+  }
+
+  const handleAdminClick = () => {
+    navigate('/admin')
+  }
+
+  // User menu dropdown items
+  const userMenuItems = [
+    {
+      key: 'profile',
+      label: 'Profile',
+      icon: <UserOutlined />,
+      onClick: handleProfileClick,
+    },
+    {
+      type: 'divider' as const,
+    },
+    // ✅ IMPLEMENTED: Admin link (should check for admin role)
+    {
+      key: 'admin',
+      label: 'Admin Panel',
+      icon: <UserOutlined />,
+      onClick: handleAdminClick,
+      // TODO: Only show if user is admin
+      // style: { display: user?.role === 'admin' ? 'block' : 'none' }
+    },
+    {
+      type: 'divider' as const,
+    },
+    {
+      key: 'logout',
+      label: 'Logout',
+      icon: <LogoutOutlined />,
+      onClick: handleLogout,
+    },
+  ]
 
   // ❌ PROBLEMA: Return muy grande - should be split into render functions
   // ❌ PROBLEMA: Estilos inline - should use CSS-in-JS or styled components
@@ -158,23 +190,19 @@ const AppHeader: React.FC = () => {
           />
         </Badge>
 
-        {/* ❌ PROBLEMA: User Authentication muy básico */}
-        {/* ❌ PROBLEMA: No dropdown con opciones cuando está autenticado */}
-        {/* ❌ PROBLEMA: No avatar del usuario */}
         {isAuthenticated ? (
-          <Button 
-            type="text" 
-            icon={<UserOutlined />}
-            onClick={handleProfileClick}
-            // ❌ PROBLEMA: No dropdown menu con Profile, Orders, Logout
-          >
-            Profile
-          </Button>
+          <Dropdown menu={{ items: userMenuItems }} placement="bottomRight">
+            <Button 
+              type="text" 
+              icon={<UserOutlined />}
+            >
+              {user?.firstName || 'User'}
+            </Button>
+          </Dropdown>
         ) : (
           <Button 
             type="primary"
             onClick={handleLoginClick}
-            // ❌ PROBLEMA: No loading state durante login
           >
             Login
           </Button>

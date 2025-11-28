@@ -1,0 +1,37 @@
+.productListContainer {
+  width: 100%;
+  padding: 16px 0;
+}
+
+.productGrid {
+  width: 100%;
+}
+
+.loadingContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  width: 100%;
+}
+
+.emptyContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  width: 100%;
+  padding: 40px;
+}
+
+.errorAlert {
+  margin: 24px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .productListContainer {
+    padding: 8px 0;
+  }
+}
+

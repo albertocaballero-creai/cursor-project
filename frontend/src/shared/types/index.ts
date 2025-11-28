@@ -26,11 +26,16 @@ export interface Product {
 export interface User {
   id: number
   email: string
-  firstName: string
-  lastName: string
-  isActive?: boolean
-  createdAt?: string
-  updatedAt?: string
+  first_name: string
+  last_name: string
+  full_name?: string
+  is_active?: boolean
+  is_verified?: boolean
+  created_at?: string
+  updated_at?: string
+  // Computed properties for compatibility
+  firstName?: string
+  lastName?: string
   // ❌ PROBLEMA: Missing fields: role, avatar, phone, address, preferences
 }
 
