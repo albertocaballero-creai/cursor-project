@@ -1,0 +1,41 @@
+# Copy this file to terraform.tfvars and fill in the values
+
+aws_region = "us-east-1"
+environment = "prod"
+project_name = "ecommerce"
+
+# Database credentials (use secrets manager in production)
+db_username = "admin"
+db_password = "CHANGE_ME_SECURE_PASSWORD"
+
+# Container images
+backend_image  = "ghcr.io/your-org/ecommerce/backend:latest"
+frontend_image = "ghcr.io/your-org/ecommerce/frontend:latest"
+
+# Application configuration
+api_base_url   = "https://api.example.com"
+jwt_secret_key = "CHANGE_ME_SECURE_JWT_SECRET"
+
+# Scaling configuration
+backend_desired_count  = 2
+frontend_desired_count = 2
+
+backend_min_capacity  = 2
+backend_max_capacity  = 10
+frontend_min_capacity = 2
+frontend_max_capacity = 10
+
+# Resource sizing
+backend_cpu    = 512
+backend_memory = 1024
+frontend_cpu   = 256
+frontend_memory = 512
+
+# Database configuration
+db_instance_class     = "db.t3.micro"
+db_allocated_storage  = 20
+
+# Monitoring
+enable_cloudwatch_logs = true
+log_retention_days     = 7
+

@@ -1,0 +1,37 @@
+### Get All Products
+GET http://localhost:8000/api/products?limit=10&page=1
+
+### Get Products with Filters
+GET http://localhost:8000/api/products?category=Electronics&min_price=100&max_price=1000&sort_by=price&sort_order=asc
+
+### Get Product by ID
+GET http://localhost:8000/api/products/1
+
+### Create Product (Requires Auth)
+POST http://localhost:8000/api/products
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "New Product",
+  "price": 99.99,
+  "stock": 50,
+  "category": "Electronics",
+  "description": "Product description"
+}
+
+### Update Product (Requires Auth)
+PUT http://localhost:8000/api/products/1
+Authorization: Bearer {{access_token}}
+Content-Type: application/json
+
+{
+  "name": "Updated Product Name",
+  "price": 149.99,
+  "stock": 30
+}
+
+### Delete Product (Requires Auth)
+DELETE http://localhost:8000/api/products/1
+Authorization: Bearer {{access_token}}
+

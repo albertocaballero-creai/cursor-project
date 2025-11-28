@@ -6,6 +6,8 @@
 ---
 
 ## 📋 TABLA DE CONTENIDOS
+- [Documentación Completa](#-documentación-completa)
+- [Inicio Rápido](#-inicio-rápido)
 - [Conexión con el Curso](#conexión-con-el-curso)
 - [Visión General](#visión-general)
 - [Estructura Base Actual](#estructura-base-actual)
@@ -13,6 +15,68 @@
 - [Alcance del Proyecto](#alcance-del-proyecto)
 - [Stack Tecnológico](#stack-tecnológico)
 - [Métricas de Transformación](#métricas-de-transformación)
+
+---
+
+## 📚 DOCUMENTACIÓN COMPLETA
+
+Este proyecto incluye documentación completa organizada en la carpeta `docs/`:
+
+### 🚀 Inicio Rápido
+- **[Getting Started](docs/development/getting-started.md)** - Configuración inicial y primeros pasos
+- **[Docker Setup](README_DOCKER.md)** - Guía de containerización
+- **[CI/CD Pipeline](README_CI_CD.md)** - Configuración de pipelines
+- **[Terraform Infrastructure](infra/terraform/README.md)** - Infrastructure as Code
+
+### 📖 Documentación Técnica
+- **[API Documentation](docs/api/)** - OpenAPI spec, autenticación, ejemplos
+- **[Architecture](docs/architecture/)** - Overview, database design, security model
+- **[Development Guides](docs/development/)** - Coding standards, testing, deployment
+- **[Troubleshooting](docs/troubleshooting/)** - Common issues, debugging, performance
+
+### 📝 Guías Adicionales
+- **[Contributing](CONTRIBUTING.md)** - Cómo contribuir al proyecto
+- **[Changelog](CHANGELOG.md)** - Historial de cambios
+
+---
+
+## 🚀 INICIO RÁPIDO
+
+### Opción 1: Docker (Recomendado)
+
+```bash
+# Clonar repositorio
+git clone <repository-url>
+cd cursor-project
+
+# Iniciar servicios
+docker-compose up -d
+
+# Ver logs
+docker-compose logs -f
+
+# Acceder a la aplicación
+# Frontend: http://localhost
+# Backend API: http://localhost/api
+```
+
+### Opción 2: Desarrollo Local
+
+```bash
+# Backend
+cd backend
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+python main.py
+
+# Frontend (en otra terminal)
+cd frontend
+pnpm install
+pnpm dev
+```
+
+Ver [Getting Started Guide](docs/development/getting-started.md) para más detalles.
 
 ---
 
